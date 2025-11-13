@@ -1,0 +1,3373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoTrack - Sustainable Living Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #2e7d32;
+            --primary-light: #60ad5e;
+            --primary-dark: #005005;
+            --secondary: #ff9800;
+            --light: #f5f5f5;
+            --dark: #333;
+            --gray: #757575;
+            --danger: #d32f2f;
+            --success: #388e3c;
+            --warning: #f57c00;
+            --info: #1976d2;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --radius: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Auth Container Styles */
+        .auth-container {
+            display: flex;
+            min-height: 100vh;
+            width: 100%;
+        }
+
+        .auth-left {
+            flex: 1;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-left::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+        }
+
+        .auth-right {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 3rem;
+            background-color: white;
+        }
+
+        .auth-form-container {
+            max-width: 400px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .auth-tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            font-weight: 600;
+            color: var(--gray);
+        }
+
+        .auth-tab.active {
+            border-bottom: 3px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--radius);
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(46, 125, 50, 0.2);
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #e68900;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .auth-divider {
+            text-align: center;
+            margin: 1.5rem 0;
+            position: relative;
+        }
+
+        .auth-divider::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background-color: #eee;
+            z-index: 1;
+        }
+
+        .auth-divider span {
+            background-color: white;
+            padding: 0 15px;
+            position: relative;
+            z-index: 2;
+            color: var(--gray);
+        }
+
+        .social-auth {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-btn {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: var(--radius);
+            background-color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s;
+            font-weight: 500;
+            font-size: 1rem;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .social-btn.google {
+            border-color: #DB4437;
+            color: #DB4437;
+        }
+
+        .social-btn.google:hover {
+            background-color: #DB4437;
+            color: white;
+        }
+
+        .social-btn.facebook {
+            border-color: #4267B2;
+            color: #4267B2;
+        }
+
+        .social-btn.facebook:hover {
+            background-color: #4267B2;
+            color: white;
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: var(--gray);
+        }
+
+        .auth-footer a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Password strength indicator styles */
+        .password-strength {
+            margin-top: 5px;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .password-strength.weak {
+            background-color: #ffebee;
+            color: #c62828;
+            border: 1px solid #ffcdd2;
+        }
+
+        .password-strength.medium {
+            background-color: #fff3e0;
+            color: #ef6c00;
+            border: 1px solid #ffe0b2;
+        }
+
+        .password-strength.strong {
+            background-color: #e8f5e8;
+            color: #2e7d32;
+            border: 1px solid #c8e6c9;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 10% auto;
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            width: 90%;
+            max-width: 500px;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .modal-title {
+            font-size: 1.25rem;
+            color: var(--primary);
+        }
+
+        .close {
+            color: #aaa;
+            font-size: 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: var(--dark);
+        }
+
+        /* Main App Styles */
+        #main-app {
+            display: none;
+            flex: 1;
+        }
+
+        /* Header Styles */
+        .app-header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo i {
+            font-size: 1.8rem;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Dashboard Styles */
+        .dashboard {
+            padding: 2rem 0;
+        }
+
+        .welcome-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: var(--radius);
+            margin-bottom: 2rem;
+        }
+
+        .welcome-section h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .stat-icon.carbon {
+            background-color: rgba(46, 125, 50, 0.1);
+            color: var(--primary);
+        }
+
+        .stat-icon.water {
+            background-color: rgba(33, 150, 243, 0.1);
+            color: var(--info);
+        }
+
+        .stat-icon.energy {
+            background-color: rgba(255, 152, 0, 0.1);
+            color: var(--secondary);
+        }
+
+        .stat-icon.waste {
+            background-color: rgba(121, 85, 72, 0.1);
+            color: #795548;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .action-card {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .action-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .action-card h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .action-card p {
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .action-btn {
+            align-self: flex-start;
+        }
+
+        /* Content Display Area Styles */
+        .content-display-area {
+            margin-top: 2rem;
+            display: none;
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .content-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .close-content {
+            background: none;
+            border: none;
+            color: var(--gray);
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        .close-content:hover {
+            color: var(--dark);
+        }
+
+        /* Enhanced Progress Tracking Styles */
+        .progress-dashboard {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+
+        .progress-charts {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .chart-container {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .chart-title {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .achievements-section {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .achievement-card {
+            background-color: #f9f9f9;
+            border-radius: var(--radius);
+            padding: 1rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .achievement-card.earned {
+            background-color: rgba(46, 125, 50, 0.1);
+            border: 2px solid var(--primary);
+        }
+
+        .achievement-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .achievement-card.earned .achievement-icon {
+            color: var(--primary);
+        }
+
+        .achievement-card:not(.earned) .achievement-icon {
+            color: #ddd;
+        }
+
+        .achievement-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .achievement-desc {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        /* Enhanced Tips Styles */
+        .tips-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .tip-card {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s;
+            border-left: 4px solid var(--primary);
+        }
+
+        .tip-card:nth-child(2n) {
+            border-left-color: var(--secondary);
+        }
+
+        .tip-card:nth-child(3n) {
+            border-left-color: var(--info);
+        }
+
+        .tip-card:nth-child(4n) {
+            border-left-color: #795548;
+        }
+
+        .tip-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+            color: white;
+        }
+
+        .tip-card:nth-child(1) .tip-icon {
+            background-color: var(--primary);
+        }
+
+        .tip-card:nth-child(2) .tip-icon {
+            background-color: var(--secondary);
+        }
+
+        .tip-card:nth-child(3) .tip-icon {
+            background-color: var(--info);
+        }
+
+        .tip-card:nth-child(4) .tip-icon {
+            background-color: #795548;
+        }
+
+        .tip-card:nth-child(5) .tip-icon {
+            background-color: #7b1fa2;
+        }
+
+        .tip-card:nth-child(6) .tip-icon {
+            background-color: #d32f2f;
+        }
+
+        .tip-card h4 {
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .tip-card p {
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+
+        .tip-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .challenges-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .challenge-card {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .challenge-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .challenge-badge {
+            background-color: var(--secondary);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .challenge-progress {
+            margin: 1rem 0;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background-color: #eee;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--primary);
+            border-radius: 4px;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 5px;
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        /* Resources Dashboard Styles */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .resource-card {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .resource-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            background-color: rgba(46, 125, 50, 0.1);
+            color: var(--primary);
+        }
+
+        .resource-card h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .resource-card p {
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .sdg-container {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .sdg-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .sdg-card {
+            background-color: #f5f5f5;
+            border-radius: var(--radius);
+            padding: 1rem;
+            text-align: center;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .sdg-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .sdg-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.5rem;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .sdg-card h4 {
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .sdg-card p {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        .case-studies-container {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .case-study {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .case-study:last-child {
+            margin-bottom: 0;
+            border-bottom: none;
+        }
+
+        .case-study h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .case-study-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .case-study-tag {
+            background-color: rgba(46, 125, 50, 0.1);
+            color: var(--primary);
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+        }
+
+        /* Logout Button Styles */
+        .logout-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+        }
+
+        .logout-btn {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 50px;
+            padding: 10px 20px;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            color: var(--gray);
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover {
+            color: var(--danger);
+            border-color: var(--danger);
+        }
+
+        /* Saved Tips Styles */
+        .saved-tips-container {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-top: 2rem;
+            display: none;
+        }
+
+        .saved-tips-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        /* Challenge Detail Styles */
+        .challenge-detail {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .challenge-steps {
+            margin: 1.5rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .challenge-steps li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Resource Detail Styles */
+        .resource-detail {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .resource-detail h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .resource-detail p {
+            margin-bottom: 1rem;
+        }
+
+        /* Active Feature Styles */
+        .active-feature {
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.2);
+        }
+
+        /* Enhanced AI Chatbot Styles */
+        .chatbot-container {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 100;
+        }
+
+        .chatbot-toggle {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 15px 20px;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .chatbot-toggle:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .chatbot-window {
+            position: fixed;
+            bottom: 80px;
+            left: 20px;
+            width: 380px;
+            height: 500px;
+            background-color: white;
+            border-radius: var(--radius);
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+            display: none;
+            flex-direction: column;
+            z-index: 101;
+            overflow: hidden;
+            border: 1px solid #e0e0e0;
+        }
+
+        .chatbot-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chatbot-title {
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .chatbot-close {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            background-color: #f9f9f9;
+        }
+
+        .message {
+            max-width: 85%;
+            padding: 12px 16px;
+            border-radius: 18px;
+            font-size: 0.9rem;
+            line-height: 1.4;
+            position: relative;
+        }
+
+        .user-message {
+            align-self: flex-end;
+            background-color: var(--primary);
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .bot-message {
+            align-self: flex-start;
+            background-color: white;
+            color: var(--dark);
+            border-bottom-left-radius: 4px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .message-time {
+            font-size: 0.7rem;
+            opacity: 0.7;
+            margin-top: 4px;
+            text-align: right;
+        }
+
+        .chatbot-input-area {
+            display: flex;
+            padding: 1rem;
+            border-top: 1px solid #eee;
+            background-color: white;
+        }
+
+        .chatbot-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 24px;
+            outline: none;
+            font-size: 0.9rem;
+        }
+
+        .chatbot-input:focus {
+            border-color: var(--primary);
+        }
+
+        .chatbot-send {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            margin-left: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+        }
+
+        .chatbot-send:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .chatbot-send:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        .quick-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .quick-action {
+            background-color: #f0f0f0;
+            border: none;
+            border-radius: 15px;
+            padding: 6px 12px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .quick-action:hover {
+            background-color: #e0e0e0;
+        }
+
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 10px 15px;
+            color: #666;
+            font-style: italic;
+        }
+
+        .typing-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: #999;
+            animation: typing 1.4s infinite ease-in-out;
+        }
+
+        .typing-dot:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typing {
+            0%, 60%, 100% {
+                transform: translateY(0);
+            }
+            30% {
+                transform: translateY(-5px);
+            }
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .auth-container {
+                flex-direction: column;
+            }
+            
+            .auth-left, .auth-right {
+                padding: 2rem 1rem;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .stats-grid, .actions-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .progress-dashboard {
+                grid-template-columns: 1fr;
+            }
+            
+            .tips-container, .challenges-container, .resources-grid, .sdg-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .chatbot-window {
+                width: 90%;
+                left: 5%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Authentication Section (Initially Visible) -->
+    <div id="auth-section" class="auth-container">
+        <div class="auth-left">
+            <div style="position: relative; z-index: 2;">
+                <h1 style="font-size: 2.5rem; margin-bottom: 1rem;">EcoTrack Portal</h1>
+                <p style="font-size: 1.2rem; margin-bottom: 2rem;">Track your carbon footprint, make sustainable choices, and contribute to a healthier planet.</p>
+                <div style="display: flex; gap: 1rem; margin-bottom: 2rem;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 2rem; font-weight: bold;">10K+</div>
+                        <div>Active Users</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 2rem; font-weight: bold;">250K</div>
+                        <div>Trees Planted</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 2rem; font-weight: bold;">5M kg</div>
+                        <div>CO₂ Reduced</div>
+                    </div>
+                </div>
+                <div style="background: rgba(255,255,255,0.2); padding: 1.5rem; border-radius: var(--radius);">
+                    <h3 style="margin-bottom: 1rem;">Why Join EcoTrack?</h3>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 0.5rem;"><i class="fas fa-check" style="margin-right: 10px;"></i> Calculate your carbon footprint accurately</li>
+                        <li style="margin-bottom: 0.5rem;"><i class="fas fa-check" style="margin-right: 10px;"></i> Get personalized reduction tips</li>
+                        <li style="margin-bottom: 0.5rem;"><i class="fas fa-check" style="margin-right: 10px;"></i> Join community challenges</li>
+                        <li style="margin-bottom: 0.5rem;"><i class="fas fa-check" style="margin-right: 10px;"></i> Track your environmental impact</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="auth-right">
+            <div class="auth-form-container">
+                <div class="auth-tabs">
+                    <div class="auth-tab active" data-tab="login">Login</div>
+                    <div class="auth-tab" data-tab="register">Register</div>
+                </div>
+                
+                <form id="login-form" class="auth-form active">
+                    <div class="form-group">
+                        <label for="login-email">Email Address</label>
+                        <input type="email" id="login-email" class="form-control" placeholder="Enter your email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" class="form-control" placeholder="Enter your password" required>
+                    </div>
+                    
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                        <div>
+                            <input type="checkbox" id="remember-me">
+                            <label for="remember-me" style="margin-left: 5px;">Remember me</label>
+                        </div>
+                        <a href="#" style="color: var(--primary); text-decoration: none;">Forgot password?</a>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Login</button>
+                    
+                    <div class="auth-divider">
+                        <span>Or continue with</span>
+                    </div>
+                    
+                    <div class="social-auth">
+                        <button type="button" class="social-btn google" id="google-login">
+                            <i class="fab fa-google"></i>
+                            <span>Continue with Google</span>
+                        </button>
+                        <button type="button" class="social-btn facebook" id="facebook-login">
+                            <i class="fab fa-facebook-f"></i>
+                            <span>Continue with Facebook</span>
+                        </button>
+                    </div>
+                </form>
+                
+                <form id="register-form" class="auth-form">
+                    <div class="form-group">
+                        <label for="register-name">Full Name</label>
+                        <input type="text" id="register-name" class="form-control" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-email">Email Address</label>
+                        <input type="email" id="register-email" class="form-control" placeholder="Enter your email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-password">Password</label>
+                        <input type="password" id="register-password" class="form-control" placeholder="Create a strong password" required>
+                        <div id="password-strength" class="password-strength"></div>
+                        <small style="color: #666; font-size: 0.8rem;">
+                            Password must be at least 8 characters with uppercase, lowercase, numbers, and special characters
+                        </small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-confirm-password">Confirm Password</label>
+                        <input type="password" id="register-confirm-password" class="form-control" placeholder="Confirm your password" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <input type="checkbox" id="agree-terms" required>
+                        <label for="agree-terms" style="margin-left: 5px;">I agree to the <a href="#" style="color: var(--primary);">Terms of Service</a> and <a href="#" style="color: var(--primary);">Privacy Policy</a></label>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Create Account</button>
+                    
+                    <div class="auth-footer">
+                        Already have an account? <a href="#" id="switch-to-login">Login here</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Social Login Modal -->
+    <div id="social-login-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modal-title">Social Login Verification</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div id="modal-body">
+                <div class="form-group">
+                    <label for="social-email">Enter your email address</label>
+                    <input type="email" id="social-email" class="form-control" placeholder="your.email@example.com" required>
+                    <small id="email-hint" style="color: #666; font-size: 0.8rem;">
+                        Please use an email address associated with your social account.
+                    </small>
+                </div>
+                <div id="domain-validation" style="margin: 1rem 0; padding: 0.75rem; border-radius: var(--radius); display: none;"></div>
+                <button type="button" id="verify-social-email" class="btn btn-primary" style="width: 100%;">Verify and Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application (Hidden until authenticated) -->
+    <div id="main-app">
+        <header class="app-header">
+            <div class="container header-content">
+                <div class="logo">
+                    <i class="fas fa-leaf"></i>
+                    <span>EcoTrack</span>
+                </div>
+                <div class="user-menu">
+                    <div class="user-avatar" id="user-avatar">U</div>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Dashboard -->
+        <main class="dashboard" id="dashboard-page">
+            <div class="container">
+                <section class="welcome-section">
+                    <h1>Welcome back, <span id="user-name">User</span>!</h1>
+                    <p>Your sustainable choices are making a difference. Here's your environmental impact overview.</p>
+                </section>
+                
+                <section class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon carbon">
+                            <i class="fas fa-cloud"></i>
+                        </div>
+                        <div class="stat-value" id="carbon-value">1,245 kg</div>
+                        <div class="stat-label">Carbon Footprint Saved</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon water">
+                            <i class="fas fa-tint"></i>
+                        </div>
+                        <div class="stat-value" id="water-value">5,620 L</div>
+                        <div class="stat-label">Water Conserved</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon energy">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <div class="stat-value" id="energy-value">890 kWh</div>
+                        <div class="stat-label">Energy Saved</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon waste">
+                            <i class="fas fa-recycle"></i>
+                        </div>
+                        <div class="stat-value" id="waste-value">156 kg</div>
+                        <div class="stat-label">Waste Diverted</div>
+                    </div>
+                </section>
+                
+                <section class="actions-grid">
+                    <div class="action-card" id="carbon-calculator-card">
+                        <h3><i class="fas fa-calculator"></i> Carbon Calculator</h3>
+                        <p>Calculate your current carbon footprint based on your lifestyle choices and get personalized recommendations for reduction.</p>
+                        <button class="btn btn-primary action-btn" id="carbon-calculator-btn">Calculate Now</button>
+                    </div>
+                    
+                    <div class="action-card" id="progress-tracking-card">
+                        <h3><i class="fas fa-chart-line"></i> Progress Tracking</h3>
+                        <p>View detailed analytics of your environmental impact over time and track your progress toward sustainability goals.</p>
+                        <button class="btn btn-primary action-btn" id="progress-tracking-btn">View Progress</button>
+                    </div>
+                    
+                    <div class="action-card" id="challenges-card">
+                        <h3><i class="fas fa-users"></i> Community Challenges</h3>
+                        <p>Join community sustainability challenges, compete with friends, and earn rewards for your eco-friendly actions.</p>
+                        <button class="btn btn-secondary action-btn" id="challenges-btn">Join Challenge</button>
+                    </div>
+                    
+                    <div class="action-card" id="eco-tips-card">
+                        <h3><i class="fas fa-lightbulb"></i> Eco Tips</h3>
+                        <p>Discover personalized tips and resources to help you live more sustainably and reduce your environmental impact.</p>
+                        <button class="btn btn-primary action-btn" id="eco-tips-btn">Get Tips</button>
+                    </div>
+                    
+                    <div class="action-card" id="resources-card">
+                        <h3><i class="fas fa-book"></i> Resources & Education</h3>
+                        <p>Learn about sustainability, SDGs, and case studies that demonstrate the impact of eco-friendly practices.</p>
+                        <button class="btn btn-primary action-btn" id="resources-btn">Explore Resources</button>
+                    </div>
+                </section>
+                
+                <!-- Content Display Area -->
+                <section class="content-display-area" id="content-display-area">
+                    <div class="content-header">
+                        <h2 class="content-title" id="content-title">Content Title</h2>
+                        <button class="close-content" id="close-content">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div id="content-body">
+                        <!-- Content will be dynamically loaded here -->
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Enhanced AI Chatbot -->
+    <div class="chatbot-container" id="chatbot-container" style="display: none;">
+        <button class="chatbot-toggle" id="chatbot-toggle">
+            <i class="fas fa-robot"></i>
+            <span>Eco Assistant</span>
+        </button>
+        <div class="chatbot-window" id="chatbot-window">
+            <div class="chatbot-header">
+                <div class="chatbot-title">
+                    <i class="fas fa-robot"></i>
+                    <span>Eco Assistant</span>
+                </div>
+                <button class="chatbot-close" id="chatbot-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="chatbot-messages" id="chatbot-messages">
+                <div class="message bot-message">
+                    Hello! I'm your Eco Assistant. How can I help you with sustainable living today?
+                    <div class="message-time">Just now</div>
+                    <div class="quick-actions">
+                        <button class="quick-action" data-action="carbon-footprint">Calculate carbon footprint</button>
+                        <button class="quick-action" data-action="energy-saving">Energy saving tips</button>
+                        <button class="quick-action" data-action="recycling">Recycling guide</button>
+                        <button class="quick-action" data-action="challenges">Current challenges</button>
+                    </div>
+                </div>
+            </div>
+            <div class="chatbot-input-area">
+                <input type="text" id="chatbot-input" placeholder="Ask me about sustainability...">
+                <button id="chatbot-send" class="chatbot-send">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Logout Button (Fixed Position) -->
+    <div class="logout-container" id="logout-container" style="display: none;">
+        <button class="logout-btn" id="logout-btn">
+            <i class="fas fa-sign-out-alt"></i>
+            <span>Logout</span>
+        </button>
+    </div>
+
+    <script>
+        // DOM Elements
+        const authSection = document.getElementById('auth-section');
+        const mainApp = document.getElementById('main-app');
+        const authTabs = document.querySelectorAll('.auth-tab');
+        const authForms = document.querySelectorAll('.auth-form');
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+        const switchToLogin = document.getElementById('switch-to-login');
+        const googleLoginBtn = document.getElementById('google-login');
+        const facebookLoginBtn = document.getElementById('facebook-login');
+        const socialLoginModal = document.getElementById('social-login-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const socialEmailInput = document.getElementById('social-email');
+        const domainValidation = document.getElementById('domain-validation');
+        const verifySocialEmailBtn = document.getElementById('verify-social-email');
+        const closeModal = document.querySelector('.close');
+        const userAvatar = document.getElementById('user-avatar');
+        const userName = document.getElementById('user-name');
+        const logoutBtn = document.getElementById('logout-btn');
+        const logoutContainer = document.getElementById('logout-container');
+
+        // Dashboard elements
+        const contentDisplayArea = document.getElementById('content-display-area');
+        const contentTitle = document.getElementById('content-title');
+        const contentBody = document.getElementById('content-body');
+        const closeContentBtn = document.getElementById('close-content');
+
+        // Feature buttons and cards
+        const carbonCalculatorBtn = document.getElementById('carbon-calculator-btn');
+        const carbonCalculatorCard = document.getElementById('carbon-calculator-card');
+        const progressTrackingBtn = document.getElementById('progress-tracking-btn');
+        const progressTrackingCard = document.getElementById('progress-tracking-card');
+        const ecoTipsBtn = document.getElementById('eco-tips-btn');
+        const ecoTipsCard = document.getElementById('eco-tips-card');
+        const challengesBtn = document.getElementById('challenges-btn');
+        const challengesCard = document.getElementById('challenges-card');
+        const resourcesBtn = document.getElementById('resources-btn');
+        const resourcesCard = document.getElementById('resources-card');
+
+        // Chatbot elements
+        const chatbotContainer = document.getElementById('chatbot-container');
+        const chatbotToggle = document.getElementById('chatbot-toggle');
+        const chatbotWindow = document.getElementById('chatbot-window');
+        const chatbotClose = document.getElementById('chatbot-close');
+        const chatbotMessages = document.getElementById('chatbot-messages');
+        const chatbotInput = document.getElementById('chatbot-input');
+        const chatbotSend = document.getElementById('chatbot-send');
+
+        // Social login configuration
+        const socialConfig = {
+            google: {
+                name: 'Google',
+                validDomains: ['gmail.com', 'googlemail.com', 'google.com'],
+                hint: 'Please use a Gmail or Google Workspace email address.'
+            },
+            facebook: {
+                name: 'Facebook',
+                validDomains: ['facebook.com', 'fb.com', 'facebookmail.com', 'meta.com', 'metamail.com'],
+                hint: 'Please use an email address associated with your Facebook account.'
+            }
+        };
+
+        let currentSocialProvider = '';
+        let currentActiveFeature = null;
+        let isTyping = false;
+
+        // Initialize the application - show auth section by default
+        function initializeApp() {
+            // Check if user is already logged in
+            const userData = localStorage.getItem('ecotrackUser');
+            if (userData) {
+                const user = JSON.parse(userData);
+                // User is logged in, show main app
+                authSection.style.display = 'none';
+                mainApp.style.display = 'block';
+                logoutContainer.style.display = 'block';
+                chatbotContainer.style.display = 'block';
+                updateUserInfo(user);
+                
+                // Initialize user data if not exists
+                initializeUserData(user.email);
+            } else {
+                // User is not logged in, show auth section
+                authSection.style.display = 'flex';
+                mainApp.style.display = 'none';
+                logoutContainer.style.display = 'none';
+                chatbotContainer.style.display = 'none';
+            }
+        }
+
+        // Auth Tab Functionality
+        authTabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                const tabName = this.getAttribute('data-tab');
+                
+                // Update active tab
+                authTabs.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Show corresponding form
+                authForms.forEach(form => {
+                    form.classList.remove('active');
+                    if (form.id === `${tabName}-form`) {
+                        form.classList.add('active');
+                    }
+                });
+            });
+        });
+
+        // Switch to login form from register footer
+        switchToLogin.addEventListener('click', function(e) {
+            e.preventDefault();
+            authTabs.forEach(t => t.classList.remove('active'));
+            document.querySelector('.auth-tab[data-tab="login"]').classList.add('active');
+            
+            authForms.forEach(form => form.classList.remove('active'));
+            loginForm.classList.add('active');
+        });
+
+        // Social Login Handlers
+        googleLoginBtn.addEventListener('click', function() {
+            currentSocialProvider = 'google';
+            openSocialLoginModal('google');
+        });
+
+        facebookLoginBtn.addEventListener('click', function() {
+            currentSocialProvider = 'facebook';
+            openSocialLoginModal('facebook');
+        });
+
+        // Open social login modal
+        function openSocialLoginModal(provider) {
+            const config = socialConfig[provider];
+            modalTitle.textContent = `Verify ${config.name} Email`;
+            document.getElementById('email-hint').textContent = config.hint;
+            socialEmailInput.value = '';
+            domainValidation.style.display = 'none';
+            domainValidation.className = '';
+            socialLoginModal.style.display = 'block';
+        }
+
+        // Close modal
+        closeModal.addEventListener('click', function() {
+            socialLoginModal.style.display = 'none';
+        });
+
+        // Email validation for social login
+        socialEmailInput.addEventListener('input', function() {
+            validateSocialEmail(this.value, currentSocialProvider);
+        });
+
+        function validateSocialEmail(email, provider) {
+            const config = socialConfig[provider];
+            const domain = email.split('@')[1];
+            
+            domainValidation.style.display = 'block';
+            
+            if (!domain) {
+                domainValidation.textContent = 'Please enter a valid email address';
+                domainValidation.style.backgroundColor = '#fff3e0';
+                domainValidation.style.color = '#ef6c00';
+                domainValidation.style.border = '1px solid #ffe0b2';
+                return false;
+            }
+            
+            if (config.validDomains.includes(domain)) {
+                domainValidation.textContent = `✓ Valid ${config.name} email domain`;
+                domainValidation.style.backgroundColor = '#e8f5e8';
+                domainValidation.style.color = '#2e7d32';
+                domainValidation.style.border = '1px solid #c8e6c9';
+                return true;
+            } else {
+                domainValidation.textContent = `⚠ This may not be a ${config.name}-associated email. Use: ${config.validDomains.join(', ')}`;
+                domainValidation.style.backgroundColor = '#ffebee';
+                domainValidation.style.color = '#c62828';
+                domainValidation.style.border = '1px solid #ffcdd2';
+                return false;
+            }
+        }
+
+        // Verify social email and login
+        verifySocialEmailBtn.addEventListener('click', function() {
+            const email = socialEmailInput.value;
+            
+            if (!email) {
+                alert('Please enter your email address');
+                return;
+            }
+            
+            const isValid = validateSocialEmail(email, currentSocialProvider);
+            
+            if (isValid) {
+                // In a real implementation, this would connect to OAuth services
+                // For demo purposes, we'll simulate a successful login
+                simulateSocialLogin(email, currentSocialProvider);
+                socialLoginModal.style.display = 'none';
+            } else {
+                alert(`Please use a valid ${socialConfig[currentSocialProvider].name}-associated email address to continue.`);
+            }
+        });
+
+        // Enhanced Register Form Submission
+        registerForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('register-name').value;
+            const email = document.getElementById('register-email').value;
+            const password = document.getElementById('register-password').value;
+            const confirmPassword = document.getElementById('register-confirm-password').value;
+            const agreeTerms = document.getElementById('agree-terms').checked;
+            
+            // Enhanced validation
+            if (!name || !email || !password || !confirmPassword) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                alert('Passwords do not match');
+                return;
+            }
+            
+            if (!validatePassword(password)) {
+                alert('Password must be at least 8 characters long and contain uppercase letters, lowercase letters, numbers, and special characters');
+                return;
+            }
+            
+            if (!agreeTerms) {
+                alert('You must agree to the terms and conditions');
+                return;
+            }
+            
+            // Store user data
+            const users = JSON.parse(localStorage.getItem('ecotrackUsers') || '{}');
+            users[email] = {
+                name: name,
+                email: email,
+                password: password,
+                registered: true
+            };
+            localStorage.setItem('ecotrackUsers', JSON.stringify(users));
+            
+            simulateLogin(email, name);
+        });
+
+        // Enhanced Login Form Submission
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            // Simple validation
+            if (!email || !password) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            // Check if user is registered
+            const users = JSON.parse(localStorage.getItem('ecotrackUsers') || '{}');
+            const user = users[email];
+            
+            if (!user) {
+                alert('No account found with this email. Please register first.');
+                return;
+            }
+            
+            if (user.password !== password) {
+                alert('Invalid password');
+                return;
+            }
+            
+            simulateLogin(email, user.name);
+        });
+
+        // Password strength validation function
+        function validatePassword(password) {
+            const minLength = 8;
+            const hasUpperCase = /[A-Z]/.test(password);
+            const hasLowerCase = /[a-z]/.test(password);
+            const hasNumbers = /\d/.test(password);
+            const hasSpecialChar = /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password);
+            
+            return password.length >= minLength && hasUpperCase && hasLowerCase && hasNumbers && hasSpecialChar;
+        }
+
+        // Simulate social login
+        function simulateSocialLogin(email, provider) {
+            const userData = {
+                email: email,
+                name: email.split('@')[0],
+                avatar: provider.charAt(0).toUpperCase(),
+                socialLogin: true,
+                provider: provider
+            };
+            
+            // Store the social user
+            const users = JSON.parse(localStorage.getItem('ecotrackUsers') || '{}');
+            users[email] = userData;
+            localStorage.setItem('ecotrackUsers', JSON.stringify(users));
+            localStorage.setItem('ecotrackUser', JSON.stringify(userData));
+            
+            // Switch to main app
+            authSection.style.display = 'none';
+            mainApp.style.display = 'block';
+            logoutContainer.style.display = 'block';
+            chatbotContainer.style.display = 'block';
+            
+            // Update user info in the dashboard
+            updateUserInfo(userData);
+            
+            alert(`Successfully logged in with ${socialConfig[provider].name} using ${email}`);
+        }
+
+        // Simulate regular login/registration
+        function simulateLogin(email, name = null) {
+            const userData = {
+                email: email,
+                name: name || email.split('@')[0],
+                avatar: name ? name.charAt(0).toUpperCase() : email.charAt(0).toUpperCase()
+            };
+            
+            localStorage.setItem('ecotrackUser', JSON.stringify(userData));
+            
+            // Switch to main app
+            authSection.style.display = 'none';
+            mainApp.style.display = 'block';
+            logoutContainer.style.display = 'block';
+            chatbotContainer.style.display = 'block';
+            
+            // Update user info in the dashboard
+            updateUserInfo(userData);
+            
+            // Initialize user data if not exists
+            initializeUserData(email);
+        }
+
+        // Update user information in the dashboard
+        function updateUserInfo(userData) {
+            if (userData.name) {
+                userName.textContent = userData.name;
+            }
+            
+            if (userData.avatar) {
+                userAvatar.textContent = userData.avatar;
+            }
+        }
+
+        // Logout functionality
+        logoutBtn.addEventListener('click', function() {
+            localStorage.removeItem('ecotrackUser');
+            authSection.style.display = 'flex';
+            mainApp.style.display = 'none';
+            logoutContainer.style.display = 'none';
+            chatbotContainer.style.display = 'none';
+            
+            // Reset forms
+            loginForm.reset();
+            registerForm.reset();
+            document.getElementById('password-strength').textContent = '';
+            document.getElementById('password-strength').className = 'password-strength';
+            
+            // Hide content display area
+            contentDisplayArea.style.display = 'none';
+            
+            // Reset active feature
+            if (currentActiveFeature) {
+                currentActiveFeature.classList.remove('active-feature');
+                currentActiveFeature = null;
+            }
+        });
+
+        // Close modal if clicked outside
+        window.addEventListener('click', function(event) {
+            if (event.target === socialLoginModal) {
+                socialLoginModal.style.display = 'none';
+            }
+        });
+
+        // Password strength indicator
+        const registerPasswordInput = document.getElementById('register-password');
+        if (registerPasswordInput) {
+            registerPasswordInput.addEventListener('input', function() {
+                updatePasswordStrength(this.value);
+            });
+        }
+
+        function updatePasswordStrength(password) {
+            const strengthIndicator = document.getElementById('password-strength');
+            if (!strengthIndicator) return;
+            
+            if (password.length === 0) {
+                strengthIndicator.textContent = '';
+                strengthIndicator.className = 'password-strength';
+                return;
+            }
+            
+            const strength = calculatePasswordStrength(password);
+            strengthIndicator.textContent = strength.message;
+            strengthIndicator.className = `password-strength ${strength.level}`;
+        }
+
+        function calculatePasswordStrength(password) {
+            let score = 0;
+            
+            // Length check
+            if (password.length >= 8) score++;
+            if (password.length >= 12) score++;
+            
+            // Character variety checks
+            if (/[A-Z]/.test(password)) score++;
+            if (/[a-z]/.test(password)) score++;
+            if (/\d/.test(password)) score++;
+            if (/[^A-Za-z0-9]/.test(password)) score++;
+            
+            if (score >= 5) return { level: 'strong', message: 'Strong password' };
+            if (score >= 3) return { level: 'medium', message: 'Medium strength' };
+            return { level: 'weak', message: 'Weak password' };
+        }
+
+        // Feature Navigation - Show content in-place
+        carbonCalculatorBtn.addEventListener('click', function() {
+            showContent('Carbon Calculator', generateCarbonCalculatorContent(), carbonCalculatorCard);
+        });
+
+        carbonCalculatorCard.addEventListener('click', function(e) {
+            if (e.target !== carbonCalculatorBtn) {
+                showContent('Carbon Calculator', generateCarbonCalculatorContent(), carbonCalculatorCard);
+            }
+        });
+
+        progressTrackingBtn.addEventListener('click', function() {
+            showContent('Progress Tracking', generateProgressTrackingContent(), progressTrackingCard);
+        });
+
+        progressTrackingCard.addEventListener('click', function(e) {
+            if (e.target !== progressTrackingBtn) {
+                showContent('Progress Tracking', generateProgressTrackingContent(), progressTrackingCard);
+            }
+        });
+
+        ecoTipsBtn.addEventListener('click', function() {
+            showContent('Eco Tips', generateEcoTipsContent(), ecoTipsCard);
+        });
+
+        ecoTipsCard.addEventListener('click', function(e) {
+            if (e.target !== ecoTipsBtn) {
+                showContent('Eco Tips', generateEcoTipsContent(), ecoTipsCard);
+            }
+        });
+
+        challengesBtn.addEventListener('click', function() {
+            showContent('Community Challenges', generateChallengesContent(), challengesCard);
+        });
+
+        challengesCard.addEventListener('click', function(e) {
+            if (e.target !== challengesBtn) {
+                showContent('Community Challenges', generateChallengesContent(), challengesCard);
+            }
+        });
+
+        resourcesBtn.addEventListener('click', function() {
+            showContent('Resources & Education', generateResourcesContent(), resourcesCard);
+        });
+
+        resourcesCard.addEventListener('click', function(e) {
+            if (e.target !== resourcesBtn) {
+                showContent('Resources & Education', generateResourcesContent(), resourcesCard);
+            }
+        });
+
+        // Close content display area
+        closeContentBtn.addEventListener('click', function() {
+            contentDisplayArea.style.display = 'none';
+            if (currentActiveFeature) {
+                currentActiveFeature.classList.remove('active-feature');
+                currentActiveFeature = null;
+            }
+        });
+
+        // Show content in the display area
+        function showContent(title, content, featureCard) {
+            contentTitle.textContent = title;
+            contentBody.innerHTML = content;
+            contentDisplayArea.style.display = 'block';
+            
+            // Update active feature styling
+            if (currentActiveFeature) {
+                currentActiveFeature.classList.remove('active-feature');
+            }
+            featureCard.classList.add('active-feature');
+            currentActiveFeature = featureCard;
+            
+            // Scroll to content area
+            contentDisplayArea.scrollIntoView({ behavior: 'smooth' });
+            
+            // Initialize any dynamic content
+            if (title === 'Carbon Calculator') {
+                initializeCarbonCalculator();
+            } else if (title === 'Progress Tracking') {
+                initializeProgressTracking();
+            } else if (title === 'Eco Tips') {
+                initializeEcoTips();
+            } else if (title === 'Community Challenges') {
+                initializeChallenges();
+            } else if (title === 'Resources & Education') {
+                initializeResources();
+            }
+        }
+
+        // Generate Carbon Calculator Content
+        function generateCarbonCalculatorContent() {
+            return `
+                <div class="calculator-form">
+                    <h3>Enter Your Information</h3>
+                    <p>Fill out the form below to calculate your carbon footprint.</p>
+                    
+                    <form id="carbon-calculator-form">
+                        <div class="form-row" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 1.5rem;">
+                            <div class="form-group">
+                                <label for="electricity">Monthly Electricity Usage (kWh)</label>
+                                <input type="number" id="electricity" class="form-control" min="0" value="300">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="gas">Monthly Natural Gas Usage (therms)</label>
+                                <input type="number" id="gas" class="form-control" min="0" value="40">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 1.5rem;">
+                            <div class="form-group">
+                                <label for="car-miles">Weekly Car Miles</label>
+                                <input type="number" id="car-miles" class="form-control" min="0" value="100">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="car-mpg">Car Fuel Efficiency (MPG)</label>
+                                <input type="number" id="car-mpg" class="form-control" min="0" value="25">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 1.5rem;">
+                            <div class="form-group">
+                                <label for="flights">Flights per Year (short-haul)</label>
+                                <input type="number" id="flights" class="form-control" min="0" value="2">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="diet">Diet Type</label>
+                                <select id="diet" class="form-control">
+                                    <option value="vegan">Vegan</option>
+                                    <option value="vegetarian">Vegetarian</option>
+                                    <option value="meat-light">Meat-Light</option>
+                                    <option value="meat-heavy" selected>Meat-Heavy</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Calculate My Footprint</button>
+                    </form>
+                </div>
+                
+                <div class="calculator-result" id="calculator-result" style="background-color: white; border-radius: var(--radius); padding: 2rem; box-shadow: var(--shadow); text-align: center; display: none; margin-top: 2rem;">
+                    <h3>Your Carbon Footprint</h3>
+                    <div class="carbon-score" id="carbon-score" style="font-size: 3rem; font-weight: 700; color: var(--primary); margin: 1rem 0;">0</div>
+                    <div class="carbon-level" id="carbon-level" style="font-size: 1.2rem; font-weight: 600; margin-bottom: 1rem;">Low</div>
+                    <p id="carbon-message">Your carbon footprint is lower than the average person. Keep up the good work!</p>
+                    <div id="carbon-recommendations" style="text-align: left; margin-top: 1.5rem;"></div>
+                    <button class="btn btn-outline" id="save-carbon-result" style="margin-top: 1.5rem;">Save Result</button>
+                </div>
+            `;
+        }
+
+        // Initialize Carbon Calculator
+        function initializeCarbonCalculator() {
+            const form = document.getElementById('carbon-calculator-form');
+            const resultDiv = document.getElementById('calculator-result');
+            
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form values
+                const electricity = parseFloat(document.getElementById('electricity').value) || 0;
+                const gas = parseFloat(document.getElementById('gas').value) || 0;
+                const carMiles = parseFloat(document.getElementById('car-miles').value) || 0;
+                const carMpg = parseFloat(document.getElementById('car-mpg').value) || 1;
+                const flights = parseFloat(document.getElementById('flights').value) || 0;
+                const diet = document.getElementById('diet').value;
+                
+                // Calculate carbon footprint
+                let carbonFootprint = 0;
+                
+                // Electricity (0.5 kg CO2 per kWh)
+                carbonFootprint += electricity * 0.5;
+                
+                // Natural gas (5.3 kg CO2 per therm)
+                carbonFootprint += gas * 5.3;
+                
+                // Car (8.9 kg CO2 per gallon of gasoline)
+                carbonFootprint += (carMiles * 52 / carMpg) * 8.9;
+                
+                // Flights (90 kg CO2 per short-haul flight)
+                carbonFootprint += flights * 90;
+                
+                // Diet
+                const dietFactors = {
+                    'vegan': 1.5,
+                    'vegetarian': 2.0,
+                    'meat-light': 2.5,
+                    'meat-heavy': 3.5
+                };
+                carbonFootprint *= dietFactors[diet];
+                
+                // Display result
+                document.getElementById('carbon-score').textContent = Math.round(carbonFootprint) + ' kg CO2/year';
+                
+                // Determine carbon level
+                let level, message;
+                if (carbonFootprint < 2000) {
+                    level = 'Low';
+                    message = 'Your carbon footprint is lower than the average person. Keep up the good work!';
+                } else if (carbonFootprint < 6000) {
+                    level = 'Medium';
+                    message = 'Your carbon footprint is about average. There are opportunities to reduce it further.';
+                } else {
+                    level = 'High';
+                    message = 'Your carbon footprint is higher than average. Consider implementing some of our recommendations.';
+                }
+                
+                document.getElementById('carbon-level').textContent = level;
+                document.getElementById('carbon-message').textContent = message;
+                
+                // Generate recommendations
+                const recommendations = generateCarbonRecommendations(carbonFootprint, electricity, gas, carMiles, carMpg, flights, diet);
+                document.getElementById('carbon-recommendations').innerHTML = recommendations;
+                
+                // Show result
+                resultDiv.style.display = 'block';
+                
+                // Save result button
+                document.getElementById('save-carbon-result').addEventListener('click', function() {
+                    const userData = JSON.parse(localStorage.getItem('ecotrackUser') || '{}');
+                    const userStats = JSON.parse(localStorage.getItem('ecotrackStats') || '{}');
+                    
+                    if (!userStats[userData.email]) {
+                        userStats[userData.email] = {};
+                    }
+                    
+                    userStats[userData.email].carbonFootprint = carbonFootprint;
+                    userStats[userData.email].carbonFootprintDate = new Date().toISOString();
+                    
+                    localStorage.setItem('ecotrackStats', JSON.stringify(userStats));
+                    
+                    alert('Your carbon footprint result has been saved!');
+                });
+            });
+        }
+
+        // Generate carbon recommendations
+        function generateCarbonRecommendations(carbonFootprint, electricity, gas, carMiles, carMpg, flights, diet) {
+            let recommendations = '<h4>Recommendations to Reduce Your Carbon Footprint:</h4><ul>';
+            
+            if (electricity > 300) {
+                recommendations += '<li>Switch to LED bulbs and energy-efficient appliances</li>';
+                recommendations += '<li>Consider installing solar panels</li>';
+            }
+            
+            if (gas > 50) {
+                recommendations += '<li>Improve home insulation to reduce heating needs</li>';
+                recommendations += '<li>Lower your thermostat by 2 degrees in winter</li>';
+            }
+            
+            if (carMiles > 50) {
+                recommendations += '<li>Combine errands to reduce car trips</li>';
+                recommendations += '<li>Consider carpooling, public transportation, or biking</li>';
+            }
+            
+            if (carMpg < 30) {
+                recommendations += '<li>Consider a more fuel-efficient vehicle for your next car</li>';
+                recommendations += '<li>Keep your tires properly inflated for better mileage</li>';
+            }
+            
+            if (flights > 1) {
+                recommendations += '<li>Consider video conferencing instead of business travel</li>';
+                recommendations += '<li>Choose direct flights when possible</li>';
+            }
+            
+            if (diet === 'meat-heavy') {
+                recommendations += '<li>Reduce meat consumption, especially red meat</li>';
+                recommendations += '<li>Try incorporating more plant-based meals</li>';
+            }
+            
+            recommendations += '<li>Reduce, reuse, and recycle to minimize waste</li>';
+            recommendations += '<li>Plant trees to offset your carbon emissions</li>';
+            
+            recommendations += '</ul>';
+            
+            return recommendations;
+        }
+
+        // Generate Enhanced Progress Tracking Content
+        function generateProgressTrackingContent() {
+            return `
+                <div class="progress-dashboard">
+                    <div class="progress-charts">
+                        <div class="chart-container">
+                            <h3 class="chart-title">Carbon Footprint Reduction</h3>
+                            <canvas id="carbon-chart"></canvas>
+                        </div>
+                        
+                        <div class="chart-container">
+                            <h3 class="chart-title">Resource Conservation</h3>
+                            <canvas id="resources-chart"></canvas>
+                        </div>
+                        
+                        <div class="chart-container">
+                            <h3 class="chart-title">Monthly Impact Comparison</h3>
+                            <canvas id="impact-chart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="achievements-section">
+                        <h3>Your Achievements</h3>
+                        <p>Track your sustainability milestones and accomplishments.</p>
+                        
+                        <div class="achievements-grid">
+                            <div class="achievement-card earned">
+                                <div class="achievement-icon">
+                                    <i class="fas fa-leaf"></i>
+                                </div>
+                                <div class="achievement-name">Green Beginner</div>
+                                <div class="achievement-desc">Completed first carbon footprint calculation</div>
+                            </div>
+                            
+                            <div class="achievement-card earned">
+                                <div class="achievement-icon">
+                                    <i class="fas fa-tint"></i>
+                                </div>
+                                <div class="achievement-name">Water Saver</div>
+                                <div class="achievement-desc">Saved 5,000+ liters of water</div>
+                            </div>
+                            
+                            <div class="achievement-card">
+                                <div class="achievement-icon">
+                                    <i class="fas fa-bolt"></i>
+                                </div>
+                                <div class="achievement-name">Energy Master</div>
+                                <div class="achievement-desc">Save 2,000+ kWh of energy</div>
+                            </div>
+                            
+                            <div class="achievement-card earned">
+                                <div class="achievement-icon">
+                                    <i class="fas fa-recycle"></i>
+                                </div>
+                                <div class="achievement-name">Recycling Pro</div>
+                                <div class="achievement-desc">Diverted 100+ kg of waste</div>
+                            </div>
+                            
+                            <div class="achievement-card">
+                                <div class="achievement-icon">
+                                    <i class="fas fa-tree"></i>
+                                </div>
+                                <div class="achievement-name">Carbon Neutral</div>
+                                <div class="achievement-desc">Achieve net-zero carbon footprint</div>
+                            </div>
+                            
+                            <div class="achievement-card">
+                                <div class="achievement-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="achievement-name">Community Leader</div>
+                                <div class="achievement-desc">Complete 5 community challenges</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Initialize Enhanced Progress Tracking
+        function initializeProgressTracking() {
+            const userData = JSON.parse(localStorage.getItem('ecotrackUser') || '{}');
+            const userStats = JSON.parse(localStorage.getItem('ecotrackStats') || '{}');
+            const stats = userStats[userData.email];
+            
+            // Carbon Footprint Chart
+            const carbonCtx = document.getElementById('carbon-chart').getContext('2d');
+            const carbonChart = new Chart(carbonCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                    datasets: [{
+                        label: 'Carbon Footprint (kg CO2)',
+                        data: [240, 220, 210, 200, 190, 180],
+                        borderColor: '#2e7d32',
+                        backgroundColor: 'rgba(46, 125, 50, 0.1)',
+                        tension: 0.3,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Monthly Carbon Footprint'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            title: {
+                                display: true,
+                                text: 'kg CO2'
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // Resources Chart
+            const resourcesCtx = document.getElementById('resources-chart').getContext('2d');
+            const resourcesChart = new Chart(resourcesCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Carbon Saved', 'Water Conserved', 'Energy Saved', 'Waste Diverted'],
+                    datasets: [{
+                        data: [1245, 5620, 890, 156],
+                        backgroundColor: [
+                            '#2e7d32',
+                            '#1976d2',
+                            '#ff9800',
+                            '#795548'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                        },
+                        title: {
+                            display: true,
+                            text: 'Environmental Impact Breakdown'
+                        }
+                    }
+                }
+            });
+            
+            // Impact Comparison Chart
+            const impactCtx = document.getElementById('impact-chart').getContext('2d');
+            const impactChart = new Chart(impactCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Carbon', 'Water', 'Energy', 'Waste'],
+                    datasets: [
+                        {
+                            label: 'Your Impact',
+                            data: [1245, 5620, 890, 156],
+                            backgroundColor: 'rgba(46, 125, 50, 0.7)',
+                        },
+                        {
+                            label: 'Average User',
+                            data: [980, 4200, 750, 120],
+                            backgroundColor: 'rgba(117, 117, 117, 0.7)',
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Your Impact vs Average User'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+
+        // Generate Enhanced Eco Tips Content
+        function generateEcoTipsContent() {
+            const tips = [
+                {
+                    icon: 'fa-home',
+                    title: 'Reduce Home Energy',
+                    description: 'Switch to LED bulbs, unplug electronics when not in use, and use a programmable thermostat to save energy.',
+                    action: 'Learn More',
+                    detail: `
+                        <div class="resource-detail">
+                            <h3>Reducing Home Energy Consumption</h3>
+                            <p>Home energy use accounts for a significant portion of household carbon emissions. Here are detailed strategies to reduce your energy footprint:</p>
+                            <ul>
+                                <li><strong>Switch to LED bulbs:</strong> LED bulbs use up to 90% less energy than incandescent bulbs and last 25 times longer.</li>
+                                <li><strong>Use smart power strips:</strong> These automatically cut power to devices in standby mode, eliminating "phantom" energy loads.</li>
+                                <li><strong>Install a programmable thermostat:</strong> Set it to automatically lower temperatures when you're asleep or away.</li>
+                                <li><strong>Seal air leaks:</strong> Weatherstrip doors and windows, and add insulation to attics and basements.</li>
+                                <li><strong>Maintain your HVAC system:</strong> Clean or replace filters regularly and schedule annual maintenance.</li>
+                                <li><strong>Use energy-efficient appliances:</strong> Look for ENERGY STAR certified products when replacing old appliances.</li>
+                            </ul>
+                            <p>Implementing these changes can reduce your home energy consumption by 20-30%, saving you money while helping the planet.</p>
+                        </div>
+                    `
+                },
+                {
+                    icon: 'fa-car',
+                    title: 'Eco-Friendly Transportation',
+                    description: 'Walk, bike, or use public transportation when possible. Consider carpooling or switching to an electric vehicle.',
+                    action: 'View Options',
+                    detail: `
+                        <div class="resource-detail">
+                            <h3>Eco-Friendly Transportation Options</h3>
+                            <p>Transportation is a major source of carbon emissions. Consider these alternatives to reduce your impact:</p>
+                            <ul>
+                                <li><strong>Public transportation:</strong> Buses and trains produce far fewer emissions per passenger than private cars.</li>
+                                <li><strong>Cycling and walking:</strong> For short trips, these zero-emission options also provide health benefits.</li>
+                                <li><strong>Carpooling:</strong> Sharing rides reduces the number of vehicles on the road and splits fuel costs.</li>
+                                <li><strong>Electric vehicles:</strong> EVs produce zero tailpipe emissions and are becoming more affordable.</li>
+                                <li><strong>Telecommuting:</strong> Working from home eliminates commute emissions entirely.</li>
+                                <li><strong>Eco-driving techniques:</strong> Smooth acceleration, maintaining proper tire pressure, and reducing idling can improve fuel efficiency by 15-30%.</li>
+                            </ul>
+                            <p>Even small changes in transportation habits can significantly reduce your carbon footprint over time.</p>
+                        </div>
+                    `
+                },
+                {
+                    icon: 'fa-shopping-bag',
+                    title: 'Sustainable Shopping',
+                    description: 'Buy local and seasonal products, reduce packaging waste, and choose products with eco-friendly certifications.',
+                    action: 'Find Stores',
+                    detail: `
+                        <div class="resource-detail">
+                            <h3>Sustainable Shopping Guide</h3>
+                            <p>Your purchasing decisions have environmental impacts. Here's how to shop more sustainably:</p>
+                            <ul>
+                                <li><strong>Buy local:</strong> Local products travel shorter distances, reducing transportation emissions.</li>
+                                <li><strong>Choose seasonal produce:</strong> Seasonal foods don't require energy-intensive greenhouse cultivation.</li>
+                                <li><strong>Reduce packaging:</strong> Bring reusable bags, containers, and avoid single-use plastics.</li>
+                                <li><strong>Look for certifications:</strong> Fair Trade, Organic, Rainforest Alliance, and FSC certifications indicate more sustainable practices.</li>
+                                <li><strong>Buy quality over quantity:</strong> Durable products last longer, reducing waste and consumption.</li>
+                                <li><strong>Support sustainable brands:</strong> Research companies' environmental policies and practices.</li>
+                                <li><strong>Secondhand first:</strong> Consider thrift stores, online marketplaces, and swap events before buying new.</li>
+                            </ul>
+                            <p>Sustainable shopping not only reduces your environmental impact but also supports ethical business practices.</p>
+                        </div>
+                    `
+                },
+                {
+                    icon: 'fa-utensils',
+                    title: 'Reduce Food Waste',
+                    description: 'Plan meals, store food properly, and compost food scraps to reduce methane emissions from landfills.',
+                    action: 'Get Recipes',
+                    detail: `
+                        <div class="resource-detail">
+                            <h3>Reducing Food Waste</h3>
+                            <p>Food waste contributes significantly to methane emissions in landfills. Here's how to minimize waste:</p>
+                            <ul>
+                                <li><strong>Meal planning:</strong> Plan meals for the week and create a shopping list to avoid overbuying.</li>
+                                <li><strong>Proper storage:</strong> Learn how to store different foods to maximize freshness and shelf life.</li>
+                                <li><strong>Use leftovers creatively:</strong> Transform leftovers into new meals rather than discarding them.</li>
+                                <li><strong>Understand expiration dates:</strong> "Best before" dates indicate quality, not safety. Trust your senses before throwing food away.</li>
+                                <li><strong>Compost food scraps:</strong> Composting returns nutrients to the soil and reduces landfill methane.</li>
+                                <li><strong>Preserve surplus food:</strong> Freeze, can, or dehydrate excess produce before it spoils.</li>
+                            </ul>
+                            <p>Try these recipes to use commonly wasted foods:</p>
+                            <ul>
+                                <li><strong>Banana bread:</strong> Perfect for overripe bananas</li>
+                                <li><strong>Vegetable stock:</strong> Make from vegetable scraps like onion skins, carrot peels, and celery ends</li>
+                                <li><strong>Croutons:</strong> Transform stale bread into delicious additions to salads and soups</li>
+                                <li><strong>Fruit compote:</strong> Simmer slightly soft fruits with a little sugar for a dessert topping</li>
+                            </ul>
+                        </div>
+                    `
+                },
+                {
+                    icon: 'fa-tint',
+                    title: 'Water Conservation',
+                    description: 'Fix leaks, install low-flow fixtures, and collect rainwater for gardening to reduce water consumption.',
+                    action: 'See Tips',
+                    detail: `
+                        <div class="resource-detail">
+                            <h3>Water Conservation Strategies</h3>
+                            <p>Fresh water is a precious resource. Conserving water also saves energy used for pumping and heating. Try these water-saving techniques:</p>
+                            <ul>
+                                <li><strong>Fix leaks promptly:</strong> A dripping faucet can waste 20 gallons of water per day.</li>
+                                <li><strong>Install low-flow fixtures:</strong> Low-flow showerheads and faucet aerators can reduce water use by 30-50%.</li>
+                                <li><strong>Collect rainwater:</strong> Use rain barrels to collect water for gardening and outdoor cleaning.</li>
+                                <li><strong>Water plants wisely:</strong> Water in the early morning to reduce evaporation, and use drip irrigation for efficiency.</li>
+                                <li><strong>Take shorter showers:</strong> Reducing shower time by just 2 minutes can save 10 gallons of water.</li>
+                                <li><strong>Only run full loads:</strong> Wait until you have full loads before running dishwashers and washing machines.</li>
+                                <li><strong>Xeriscape your yard:</strong> Use native, drought-tolerant plants that require less watering.</li>
+                            </ul>
+                            <p>These simple changes can reduce your household water consumption by thousands of gallons annually.</p>
+                        </div>
+                    `
+                },
+                {
+                    icon: 'fa-recycle',
+                    title: 'Proper Recycling',
+                    description: 'Learn what can and cannot be recycled in your area. Clean containers before recycling to avoid contamination.',
+                    action: 'Recycling Guide',
+                    detail: `
+                        <div class="resource-detail">
+                            <h3>Recycling Guide</h3>
+                            <p>Proper recycling reduces landfill waste and conserves resources. Follow these guidelines for effective recycling:</p>
+                            <ul>
+                                <li><strong>Know your local rules:</strong> Recycling programs vary by location. Check with your local waste management authority.</li>
+                                <li><strong>Clean containers:</strong> Rinse food and beverage containers to prevent contamination of the recycling stream.</li>
+                                <li><strong>No plastic bags:</strong> Never put plastic bags in curbside recycling—they tangle sorting machinery.</li>
+                                <li><strong>Separate materials:</strong> Keep different materials separate unless your program specifically allows mixed recycling.</li>
+                                <li><strong>Flatten cardboard:</strong> Breaking down boxes saves space in recycling bins and trucks.</li>
+                                <li><strong>Don't "wishcycle":</strong> Only put items in recycling if you're sure they're accepted. When in doubt, throw it out.</li>
+                                <li><strong>Recycle electronics properly:</strong> E-waste contains valuable materials but requires special handling.</li>
+                            </ul>
+                            <p>Commonly accepted items:</p>
+                            <ul>
+                                <li>Paper and cardboard (clean and dry)</li>
+                                <li>Glass bottles and jars</li>
+                                <li>Aluminum and steel cans</li>
+                                <li>Plastic containers #1 and #2 (check local guidelines)</li>
+                            </ul>
+                            <p>Commonly NOT accepted:</p>
+                            <ul>
+                                <li>Plastic bags and film</li>
+                                <li>Styrofoam</li>
+                                <li>Food-contaminated paper</li>
+                                <li>Broken glass or ceramics</li>
+                                <li>Hazardous materials</li>
+                            </ul>
+                        </div>
+                    `
+                }
+            ];
+
+            let tipsHTML = `
+                <div class="tips-container">
+                    ${tips.map(tip => `
+                        <div class="tip-card">
+                            <div class="tip-icon">
+                                <i class="fas ${tip.icon}"></i>
+                            </div>
+                            <h4>${tip.title}</h4>
+                            <p>${tip.description}</p>
+                            <div class="tip-actions">
+                                <button class="btn btn-outline view-detail" data-detail='${tip.detail.replace(/'/g, "\\'")}'>${tip.action}</button>
+                                <button class="btn btn-primary save-tip" data-tip='${JSON.stringify(tip).replace(/'/g, "\\'")}'>Save Tip</button>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+                <div class="saved-tips-container" id="saved-tips-container">
+                    <h3>Your Saved Tips</h3>
+                    <div class="saved-tips-list" id="saved-tips-list">
+                        <!-- Saved tips will appear here -->
+                    </div>
+                </div>
+            `;
+            
+            return tipsHTML;
+        }
+
+        // Initialize Eco Tips
+        function initializeEcoTips() {
+            // View detail buttons
+            document.querySelectorAll('.view-detail').forEach(button => {
+                button.addEventListener('click', function() {
+                    const detail = this.getAttribute('data-detail');
+                    showContent('Eco Tip Details', detail, ecoTipsCard);
+                });
+            });
+            
+            // Save tip buttons
+            document.querySelectorAll('.save-tip').forEach(button => {
+                button.addEventListener('click', function() {
+                    const tip = JSON.parse(this.getAttribute('data-tip'));
+                    saveTip(tip);
+                });
+            });
+            
+            // Load saved tips
+            loadSavedTips();
+        }
+
+        // Save tip to localStorage
+        function saveTip(tip) {
+            const userData = JSON.parse(localStorage.getItem('ecotrackUser') || '{}');
+            const savedTips = JSON.parse(localStorage.getItem('ecotrackSavedTips') || '{}');
+            
+            if (!savedTips[userData.email]) {
+                savedTips[userData.email] = [];
+            }
+            
+            // Check if tip is already saved
+            const isAlreadySaved = savedTips[userData.email].some(savedTip => 
+                savedTip.title === tip.title
+            );
+            
+            if (!isAlreadySaved) {
+                savedTips[userData.email].push(tip);
+                localStorage.setItem('ecotrackSavedTips', JSON.stringify(savedTips));
+                alert(`"${tip.title}" has been saved to your tips!`);
+                loadSavedTips();
+            } else {
+                alert(`"${tip.title}" is already in your saved tips!`);
+            }
+        }
+
+        // Load saved tips from localStorage
+        function loadSavedTips() {
+            const userData = JSON.parse(localStorage.getItem('ecotrackUser') || '{}');
+            const savedTips = JSON.parse(localStorage.getItem('ecotrackSavedTips') || '{}');
+            const savedTipsList = document.getElementById('saved-tips-list');
+            const savedTipsContainer = document.getElementById('saved-tips-container');
+            
+            if (savedTips[userData.email] && savedTips[userData.email].length > 0) {
+                savedTipsList.innerHTML = savedTips[userData.email].map(tip => `
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas ${tip.icon}"></i>
+                        </div>
+                        <h4>${tip.title}</h4>
+                        <p>${tip.description}</p>
+                        <div class="tip-actions">
+                            <button class="btn btn-outline view-detail" data-detail='${tip.detail.replace(/'/g, "\\'")}'>View Details</button>
+                            <button class="btn btn-danger remove-tip" data-title="${tip.title}">Remove</button>
+                        </div>
+                    </div>
+                `).join('');
+                
+                savedTipsContainer.style.display = 'block';
+                
+                // Add event listeners to new buttons
+                document.querySelectorAll('.view-detail').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const detail = this.getAttribute('data-detail');
+                        showContent('Eco Tip Details', detail, ecoTipsCard);
+                    });
+                });
+                
+                document.querySelectorAll('.remove-tip').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const title = this.getAttribute('data-title');
+                        removeTip(title);
+                    });
+                });
+            } else {
+                savedTipsContainer.style.display = 'none';
+            }
+        }
+
+        // Remove tip from saved tips
+        function removeTip(title) {
+            const userData = JSON.parse(localStorage.getItem('ecotrackUser') || '{}');
+            const savedTips = JSON.parse(localStorage.getItem('ecotrackSavedTips') || '{}');
+            
+            if (savedTips[userData.email]) {
+                savedTips[userData.email] = savedTips[userData.email].filter(tip => tip.title !== title);
+                localStorage.setItem('ecotrackSavedTips', JSON.stringify(savedTips));
+                loadSavedTips();
+            }
+        }
+
+        // Generate Challenges Content
+        function generateChallengesContent() {
+            const challenges = [
+                {
+                    title: '30-Day Plastic Free Challenge',
+                    description: 'Commit to avoiding single-use plastics for 30 days and track your progress.',
+                    participants: 1250,
+                    progress: 65,
+                    badge: 'Popular',
+                    detail: `
+                        <div class="challenge-detail">
+                            <h3>30-Day Plastic Free Challenge</h3>
+                            <p>Plastic pollution is a major environmental issue. This challenge helps you reduce your plastic footprint significantly.</p>
+                            
+                            <h4>Challenge Details:</h4>
+                            <ul class="challenge-steps">
+                                <li><strong>Week 1:</strong> Identify and eliminate the most common single-use plastics in your life (straws, plastic bags, water bottles)</li>
+                                <li><strong>Week 2:</strong> Focus on food packaging - bring your own containers to stores and choose products with minimal packaging</li>
+                                <li><strong>Week 3:</strong> Address personal care products - switch to shampoo bars, refillable containers, and plastic-free alternatives</li>
+                                <li><strong>Week 4:</strong> Tackle hidden plastics in clothing, household items, and electronics</li>
+                            </ul>
+                            
+                            <h4>Tips for Success:</h4>
+                            <ul>
+                                <li>Carry a reusable water bottle, coffee cup, and shopping bags with you</li>
+                                <li>Shop at bulk stores using your own containers</li>
+                                <li>Choose products packaged in glass, metal, or paper instead of plastic</li>
+                                <li>Make your own cleaning products to avoid plastic packaging</li>
+                                <li>Say no to plastic straws and cutlery when eating out</li>
+                            </ul>
+                            
+                            <h4>Resources:</h4>
+                            <ul>
+                                <li><a href="#" class="resource-link">Plastic-free shopping guide</a></li>
+                                <li><a href="#" class="resource-link">DIY cleaning recipes</a></li>
+                                <li><a href="#" class="resource-link">Local bulk store directory</a></li>
+                            </ul>
+                            
+                            <p>Join 1,250 other participants in this popular challenge and make a real difference in reducing plastic waste!</p>
+                        </div>
+                    `
+                },
+                {
+                    title: 'Meatless Mondays',
+                    description: 'Go vegetarian one day a week and reduce your carbon footprint from food.',
+                    participants: 890,
+                    progress: 40,
+                    badge: 'Easy',
+                    detail: `
+                        <div class="challenge-detail">
+                            <h3>Meatless Mondays Challenge</h3>
+                            <p>Reducing meat consumption is one of the most effective ways to lower your carbon footprint. This challenge makes it easy by starting with just one day a week.</p>
+                            
+                            <h4>Challenge Details:</h4>
+                            <ul class="challenge-steps">
+                                <li><strong>Week 1:</strong> Try one vegetarian meal on Monday</li>
+                                <li><strong>Week 2:</strong> Make all Monday meals meat-free</li>
+                                <li><strong>Week 3:</strong> Explore new vegetarian recipes and cuisines</li>
+                                <li><strong>Week 4:</strong> Share your experience and encourage others to join</li>
+                            </ul>
+                            
+                            <h4>Benefits:</h4>
+                            <ul>
+                                <li>Reduces greenhouse gas emissions from livestock</li>
+                                <li>Decreases water usage (meat production is water-intensive)</li>
+                                <li>Lowers risk of certain health conditions</li>
+                                <li>Saves money on grocery bills</li>
+                                <li>Introduces you to new foods and flavors</li>
+                            </ul>
+                            
+                            <h4>Recipe Ideas:</h4>
+                            <ul>
+                                <li>Vegetable stir-fry with tofu</li>
+                                <li>Black bean burgers</li>
+                                <li>Lentil soup</li>
+                                <li>Vegetable lasagna</li>
+                                <li>Chickpea curry</li>
+                            </ul>
+                            
+                            <p>This easy challenge has already helped 890 participants reduce their environmental impact. Join them today!</p>
+                        </div>
+                    `
+                },
+                {
+                    title: 'Zero Food Waste Week',
+                    description: 'Challenge yourself to produce no food waste for an entire week.',
+                    participants: 540,
+                    progress: 25,
+                    badge: 'Advanced',
+                    detail: `
+                        <div class="challenge-detail">
+                            <h3>Zero Food Waste Week</h3>
+                            <p>Food waste contributes significantly to methane emissions in landfills. This advanced challenge helps you eliminate food waste completely for one week.</p>
+                            
+                            <h4>Challenge Details:</h4>
+                            <ul class="challenge-steps">
+                                <li><strong>Preparation:</strong> Inventory your pantry, fridge, and freezer before starting</li>
+                                <li><strong>Day 1-2:</strong> Plan meals around ingredients you already have</li>
+                                <li><strong>Day 3-5:</strong> Implement proper food storage techniques</li>
+                                <li><strong>Day 6-7:</strong> Get creative with leftovers and food scraps</li>
+                            </ul>
+                            
+                            <h4>Strategies for Success:</h4>
+                            <ul>
+                                <li>Practice "first in, first out" organization in your fridge and pantry</li>
+                                <li>Learn proper storage methods for different foods</li>
+                                <li>Embrace "ugly" fruits and vegetables</li>
+                                <li>Use vegetable scraps to make stock</li>
+                                <li>Compost any unavoidable food waste</li>
+                                <li>Understand date labels ("best before" vs "use by")</li>
+                            </ul>
+                            
+                            <h4>Creative Uses for Common Food Scraps:</h4>
+                            <ul>
+                                <li>Vegetable peels: Make chips or add to stock</li>
+                                <li>Stale bread: Make croutons, breadcrumbs, or bread pudding</li>
+                                <li>Overripe fruit: Blend into smoothies or bake into desserts</li>
+                                <li>Herb stems: Flavor oils or add to stocks</li>
+                            </ul>
+                            
+                            <p>This advanced challenge has 540 participants working toward zero food waste. Are you ready to join them?</p>
+                        </div>
+                    `
+                }
+            ];
+
+            let challengesHTML = `
+                <div class="challenges-container">
+                    ${challenges.map(challenge => `
+                        <div class="challenge-card">
+                            <div class="challenge-header">
+                                <h4>${challenge.title}</h4>
+                                <span class="challenge-badge">${challenge.badge}</span>
+                            </div>
+                            <p>${challenge.description}</p>
+                            <div class="challenge-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: ${challenge.progress}%"></div>
+                                </div>
+                                <div class="progress-text">
+                                    <span>${challenge.progress}% complete</span>
+                                    <span>${challenge.participants} participants</span>
+                                </div>
+                            </div>
+                            <div class="tip-actions">
+                                <button class="btn btn-outline view-challenge-detail" data-detail='${challenge.detail.replace(/'/g, "\\'")}'>View Details</button>
+                                <button class="btn btn-primary join-challenge" data-title="${challenge.title}">Join Challenge</button>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            
+            return challengesHTML;
+        }
+
+        // Initialize Challenges
+        function initializeChallenges() {
+            // View challenge detail buttons
+            document.querySelectorAll('.view-challenge-detail').forEach(button => {
+                button.addEventListener('click', function() {
+                    const detail = this.getAttribute('data-detail');
+                    showContent('Challenge Details', detail, challengesCard);
+                });
+            });
+            
+            // Join challenge buttons
+            document.querySelectorAll('.join-challenge').forEach(button => {
+                button.addEventListener('click', function() {
+                    const title = this.getAttribute('data-title');
+                    joinChallenge(title);
+                });
+            });
+        }
+
+        // Join challenge function
+        function joinChallenge(title) {
+            const userData = JSON.parse(localStorage.getItem('ecotrackUser') || '{}');
+            const userChallenges = JSON.parse(localStorage.getItem('ecotrackChallenges') || '{}');
+            
+            if (!userChallenges[userData.email]) {
+                userChallenges[userData.email] = [];
+            }
+            
+            // Check if already joined
+            const isAlreadyJoined = userChallenges[userData.email].some(challenge => 
+                challenge.title === title
+            );
+            
+            if (!isAlreadyJoined) {
+                userChallenges[userData.email].push({
+                    title: title,
+                    joinedDate: new Date().toISOString(),
+                    progress: 0
+                });
+                
+                localStorage.setItem('ecotrackChallenges', JSON.stringify(userChallenges));
+                alert(`You've successfully joined the "${title}" challenge!`);
+            } else {
+                alert(`You've already joined the "${title}" challenge!`);
+            }
+        }
+
+        // Generate Resources Content
+        function generateResourcesContent() {
+            return `
+                <div class="resources-grid">
+                    <div class="resource-card">
+                        <div class="resource-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3>Sustainability Basics</h3>
+                        <p>Learn the fundamentals of sustainable living and how small changes can make a big impact on our planet.</p>
+                        <button class="btn btn-primary" id="learn-basics-btn">Start Learning</button>
+                    </div>
+                    
+                    <div class="resource-card">
+                        <div class="resource-icon">
+                            <i class="fas fa-globe-americas"></i>
+                        </div>
+                        <h3>Climate Change Facts</h3>
+                        <p>Understand the science behind climate change and how human activities contribute to global warming.</p>
+                        <button class="btn btn-primary" id="climate-facts-btn">Explore Facts</button>
+                    </div>
+                    
+                    <div class="resource-card">
+                        <div class="resource-icon">
+                            <i class="fas fa-hands-helping"></i>
+                        </div>
+                        <h3>Community Initiatives</h3>
+                        <p>Discover local and global community projects that are making a difference in environmental conservation.</p>
+                        <button class="btn btn-primary" id="community-initiatives-btn">Find Initiatives</button>
+                    </div>
+                </div>
+                
+                <div class="sdg-container">
+                    <h2>Sustainable Development Goals (SDGs)</h2>
+                    <p>EcoTrack directly contributes to several United Nations Sustainable Development Goals. Learn how your actions align with these global targets.</p>
+                    
+                    <div class="sdg-grid" id="sdg-grid">
+                        <!-- SDG cards will be dynamically generated here -->
+                    </div>
+                </div>
+                
+                <div class="case-studies-container">
+                    <h2>Case Studies & Success Stories</h2>
+                    <p>Real-world examples of how sustainable practices have made a positive impact on communities and the environment.</p>
+                    
+                    <div class="case-studies-list" id="case-studies-list">
+                        <!-- Case studies will be dynamically generated here -->
+                    </div>
+                </div>
+            `;
+        }
+
+        // Initialize Resources
+        function initializeResources() {
+            // Learn Basics button
+            document.getElementById('learn-basics-btn').addEventListener('click', function() {
+                showContent('Sustainability Basics', generateSustainabilityBasicsContent(), resourcesCard);
+            });
+            
+            // Climate Facts button
+            document.getElementById('climate-facts-btn').addEventListener('click', function() {
+                showContent('Climate Change Facts', generateClimateFactsContent(), resourcesCard);
+            });
+            
+            // Community Initiatives button
+            document.getElementById('community-initiatives-btn').addEventListener('click', function() {
+                showContent('Community Initiatives', generateCommunityInitiativesContent(), resourcesCard);
+            });
+            
+            // Generate SDG cards
+            generateSDGCards();
+            
+            // Generate case studies
+            generateCaseStudies();
+        }
+
+        // Generate Sustainability Basics Content
+        function generateSustainabilityBasicsContent() {
+            return `
+                <div class="resource-detail">
+                    <h3>Sustainability Basics</h3>
+                    <p>Sustainability means meeting our own needs without compromising the ability of future generations to meet their own needs. It encompasses environmental, social, and economic dimensions.</p>
+                    
+                    <h4>The Three Pillars of Sustainability:</h4>
+                    <ul>
+                        <li><strong>Environmental:</strong> Protecting natural resources, reducing pollution, and preserving ecosystems</li>
+                        <li><strong>Social:</strong> Ensuring fair treatment of all people, supporting communities, and promoting equity</li>
+                        <li><strong>Economic:</strong> Creating prosperity while considering environmental and social impacts</li>
+                    </ul>
+                    
+                    <h4>Key Concepts:</h4>
+                    <ul>
+                        <li><strong>Carbon Footprint:</strong> The total greenhouse gas emissions caused by an individual, organization, event, or product</li>
+                        <li><strong>Circular Economy:</strong> An economic system aimed at eliminating waste and the continual use of resources</li>
+                        <li><strong>Renewable Energy:</strong> Energy from sources that are naturally replenishing, such as solar, wind, and hydropower</li>
+                        <li><strong>Biodiversity:</strong> The variety of life in the world or in a particular habitat or ecosystem</li>
+                        <li><strong>Zero Waste:</strong> A philosophy that encourages the redesign of resource life cycles so that all products are reused</li>
+                    </ul>
+                    
+                    <h4>Getting Started with Sustainable Living:</h4>
+                    <ol>
+                        <li>Assess your current environmental impact using tools like our Carbon Calculator</li>
+                        <li>Identify areas where you can make the biggest difference (transportation, energy use, food choices)</li>
+                        <li>Start with small, manageable changes and build from there</li>
+                        <li>Educate yourself about sustainability issues and solutions</li>
+                        <li>Share your journey with others to create a ripple effect</li>
+                    </ol>
+                    
+                    <p>Remember, sustainability is a journey, not a destination. Every small change contributes to a larger positive impact.</p>
+                </div>
+            `;
+        }
+
+        // Generate Climate Facts Content
+        function generateClimateFactsContent() {
+            return `
+                <div class="resource-detail">
+                    <h3>Climate Change Facts</h3>
+                    <p>Climate change refers to long-term shifts in temperatures and weather patterns. While these shifts can be natural, since the 1800s, human activities have been the main driver of climate change.</p>
+                    
+                    <h4>Key Facts:</h4>
+                    <ul>
+                        <li>The Earth's average temperature has risen about 1.2°C since the late 19th century</li>
+                        <li>The concentration of carbon dioxide in the atmosphere is higher than at any time in at least 2 million years</li>
+                        <li>The ocean has absorbed much of this increased heat, with the top 100 meters warming by more than 0.33°C since 1969</li>
+                        <li>Glaciers are retreating almost everywhere around the world — including in the Alps, Himalayas, Andes, Rockies, Alaska, and Africa</li>
+                        <li>Global sea level rose about 20 centimeters in the last century, and the rate in the last two decades is nearly double that</li>
+                    </ul>
+                    
+                    <h4>Human Activities Driving Climate Change:</h4>
+                    <ul>
+                        <li><strong>Burning fossil fuels:</strong> Coal, oil, and gas for energy and transportation</li>
+                        <li><strong>Deforestation:</strong> Clearing forests for agriculture and development</li>
+                        <li><strong>Agriculture:</strong> Livestock production and fertilizer use</li>
+                        <li><strong>Industrial processes:</strong> Cement production, chemical manufacturing, and other industrial activities</li>
+                        <li><strong>Waste management:</strong> Landfills and wastewater treatment</li>
+                    </ul>
+                    
+                    <h4>Impacts of Climate Change:</h4>
+                    <ul>
+                        <li>More frequent and intense extreme weather events (heatwaves, droughts, floods)</li>
+                        <li>Rising sea levels threatening coastal communities</li>
+                        <li>Loss of biodiversity and ecosystem collapse</li>
+                        <li>Food and water insecurity</li>
+                        <li>Health risks from heat stress, air pollution, and disease spread</li>
+                        <li>Economic impacts from damage to infrastructure and reduced agricultural productivity</li>
+                    </ul>
+                    
+                    <h4>What Can Be Done:</h4>
+                    <ul>
+                        <li>Transition to renewable energy sources</li>
+                        <li>Improve energy efficiency in buildings, transportation, and industry</li>
+                        <li>Protect and restore forests and other natural carbon sinks</li>
+                        <li>Adopt sustainable agricultural practices</li>
+                        <li>Reduce waste and move toward a circular economy</li>
+                        <li>Support climate policies and international cooperation</li>
+                    </ul>
+                    
+                    <p>The good news is that solutions exist, and every action counts. By working together, we can address climate change and create a sustainable future.</p>
+                </div>
+            `;
+        }
+
+        // Generate Community Initiatives Content
+        function generateCommunityInitiativesContent() {
+            return `
+                <div class="resource-detail">
+                    <h3>Community Initiatives</h3>
+                    <p>Around the world, communities are taking action to address environmental challenges. These initiatives demonstrate the power of collective action and provide models that can be adapted elsewhere.</p>
+                    
+                    <h4>Local Community Initiatives:</h4>
+                    <ul>
+                        <li><strong>Community Gardens:</strong> Transform vacant lots into productive green spaces that provide fresh food and community gathering places</li>
+                        <li><strong>Repair Cafés:</strong> Volunteer-run events where people can bring broken items to be repaired for free, reducing waste</li>
+                        <li><strong>Tool Libraries:</strong> Community-based sharing of tools and equipment to reduce consumption and save money</li>
+                        <li><strong>Neighborhood Cleanups:</strong> Organized events to remove litter from public spaces and natural areas</li>
+                        <li><strong>Community Composting:</strong> Collective composting systems that turn food waste into valuable soil amendment</li>
+                    </ul>
+                    
+                    <h4>Global Initiatives:</h4>
+                    <ul>
+                        <li><strong>Transition Towns:</strong> A grassroots movement that aims to build community resilience in response to climate change and economic instability</li>
+                        <li><strong>Ecovillages:</strong> Intentional communities that strive to create more sustainable ways of living</li>
+                        <li><strong>Plastic-Free Communities:</strong> Municipalities that have implemented policies to reduce single-use plastics</li>
+                        <li><strong>Community Solar Projects:</strong> Shared solar installations that allow multiple participants to benefit from solar energy</li>
+                        <li><strong>Urban Farming Networks:</strong> Systems that connect urban farmers, distribute local produce, and educate communities about food production</li>
+                    </ul>
+                    
+                    <h4>How to Get Involved:</h4>
+                    <ol>
+                        <li>Research existing initiatives in your area</li>
+                        <li>Attend community meetings and events</li>
+                        <li>Volunteer your time and skills</li>
+                        <li>Start small with neighbors or friends if no initiatives exist</li>
+                        <li>Connect with regional and national networks for support and resources</li>
+                    </ol>
+                    
+                    <h4>Starting Your Own Initiative:</h4>
+                    <ul>
+                        <li>Identify a specific need or opportunity in your community</li>
+                        <li>Find like-minded people to collaborate with</li>
+                        <li>Research similar projects for ideas and best practices</li>
+                        <li>Start with a pilot project to test your concept</li>
+                        <li>Engage local authorities and community leaders for support</li>
+                        <li>Measure and communicate your impact to sustain momentum</li>
+                    </ul>
+                    
+                    <p>Community initiatives not only address environmental issues but also strengthen social connections and build more resilient communities. Every community has the potential to make a difference.</p>
+                </div>
+            `;
+        }
+
+        // Generate SDG Cards
+        function generateSDGCards() {
+            const sdgs = [
+                { number: 7, title: 'Affordable & Clean Energy', color: '#fcc30b' },
+                { number: 11, title: 'Sustainable Cities', color: '#fd9d24' },
+                { number: 12, title: 'Responsible Consumption', color: '#bf8b2e' },
+                { number: 13, title: 'Climate Action', color: '#3f7e44' },
+                { number: 14, title: 'Life Below Water', color: '#0a97d9' },
+                { number: 15, title: 'Life on Land', color: '#56c02b' }
+            ];
+            
+            const sdgGrid = document.getElementById('sdg-grid');
+            sdgGrid.innerHTML = sdgs.map(sdg => `
+                <div class="sdg-card">
+                    <div class="sdg-icon" style="background-color: ${sdg.color}">
+                        ${sdg.number}
+                    </div>
+                    <h4>SDG ${sdg.number}</h4>
+                    <p>${sdg.title}</p>
+                </div>
+            `).join('');
+        }
+
+        // Generate Case Studies
+        function generateCaseStudies() {
+            const caseStudies = [
+                {
+                    title: 'Copenhagen: Carbon Neutral by 2025',
+                    location: 'Copenhagen, Denmark',
+                    category: 'Urban Sustainability',
+                    description: 'Copenhagen is on track to become the world\'s first carbon-neutral capital by 2025 through ambitious policies in energy, transportation, and building efficiency.',
+                    impact: 'Reduced CO2 emissions by 42% since 2005 while maintaining economic growth'
+                },
+                {
+                    title: 'Costa Rica: Renewable Energy Leader',
+                    location: 'Costa Rica',
+                    category: 'Energy Transition',
+                    description: 'Costa Rica has generated over 98% of its electricity from renewable sources for several consecutive years, primarily from hydropower, geothermal, wind, and solar.',
+                    impact: 'Demonstrated that developing countries can achieve high levels of renewable energy penetration'
+                },
+                {
+                    title: 'San Francisco: Zero Waste Initiative',
+                    location: 'San Francisco, USA',
+                    category: 'Waste Management',
+                    description: 'San Francisco has implemented comprehensive recycling and composting programs that have diverted over 80% of waste from landfills, with a goal of zero waste by 2030.',
+                    impact: 'Reduced landfill waste by over 1.5 million tons annually and created green jobs'
+                }
+            ];
+            
+            const caseStudiesList = document.getElementById('case-studies-list');
+            caseStudiesList.innerHTML = caseStudies.map(study => `
+                <div class="case-study">
+                    <h3>${study.title}</h3>
+                    <div class="case-study-meta">
+                        <span><i class="fas fa-map-marker-alt"></i> ${study.location}</span>
+                        <span class="case-study-tag">${study.category}</span>
+                    </div>
+                    <p>${study.description}</p>
+                    <p><strong>Impact:</strong> ${study.impact}</p>
+                </div>
+            `).join('');
+        }
+
+        // Enhanced AI Chatbot Functionality
+        chatbotToggle.addEventListener('click', function() {
+            chatbotWindow.style.display = chatbotWindow.style.display === 'flex' ? 'none' : 'flex';
+        });
+
+        chatbotClose.addEventListener('click', function() {
+            chatbotWindow.style.display = 'none';
+        });
+
+        chatbotSend.addEventListener('click', function() {
+            sendMessage();
+        });
+
+        chatbotInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        // Quick action buttons
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('quick-action')) {
+                const action = e.target.getAttribute('data-action');
+                handleQuickAction(action);
+            }
+        });
+
+        function sendMessage() {
+            const message = chatbotInput.value.trim();
+            if (message === '') return;
+
+            // Add user message
+            addMessage(message, 'user');
+            chatbotInput.value = '';
+            chatbotSend.disabled = true;
+
+            // Show typing indicator
+            showTypingIndicator();
+
+            // Generate bot response
+            setTimeout(() => {
+                hideTypingIndicator();
+                const response = generateBotResponse(message);
+                addMessage(response, 'bot');
+                chatbotSend.disabled = false;
+            }, 1500);
+        }
+
+        function addMessage(text, sender) {
+            const messageDiv = document.createElement('div');
+            messageDiv.classList.add('message');
+            messageDiv.classList.add(sender === 'user' ? 'user-message' : 'bot-message');
+            
+            const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            
+            messageDiv.innerHTML = `
+                ${text}
+                <div class="message-time">${time}</div>
+            `;
+            
+            chatbotMessages.appendChild(messageDiv);
+            chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+        }
+
+        function showTypingIndicator() {
+            if (isTyping) return;
+            
+            isTyping = true;
+            const typingDiv = document.createElement('div');
+            typingDiv.classList.add('typing-indicator');
+            typingDiv.id = 'typing-indicator';
+            typingDiv.innerHTML = `
+                <span>Eco Assistant is typing</span>
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+            `;
+            
+            chatbotMessages.appendChild(typingDiv);
+            chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+        }
+
+        function hideTypingIndicator() {
+            isTyping = false;
+            const typingIndicator = document.getElementById('typing-indicator');
+            if (typingIndicator) {
+                typingIndicator.remove();
+            }
+        }
+
+        function generateBotResponse(message) {
+            const lowerMessage = message.toLowerCase();
+            
+            // Carbon footprint related
+            if (lowerMessage.includes('carbon') || lowerMessage.includes('footprint')) {
+                return "To calculate your carbon footprint, use our Carbon Calculator in the dashboard. It considers your energy usage, transportation, diet, and more to give you a personalized assessment. The average person's carbon footprint is about 4-5 tons of CO2 per year, but this varies significantly based on lifestyle and location.";
+            }
+            
+            // Energy saving tips
+            if (lowerMessage.includes('energy') || lowerMessage.includes('save') || lowerMessage.includes('electricity')) {
+                return "Here are some energy-saving tips: Switch to LED bulbs (they use 75% less energy), unplug electronics when not in use (phantom energy can account for 10% of home electricity use), use a programmable thermostat, and consider solar panels. Also, washing clothes in cold water can save up to 90% of the energy used for laundry!";
+            }
+            
+            // Recycling
+            if (lowerMessage.includes('recycle') || lowerMessage.includes('waste')) {
+                return "Proper recycling reduces landfill waste and conserves resources. Remember to clean containers, separate materials, and check local guidelines. Did you know that recycling one aluminum can saves enough energy to run a TV for 3 hours? Avoid 'wishcycling' - only recycle what's accepted in your area to prevent contamination.";
+            }
+            
+            // Challenges
+            if (lowerMessage.includes('challenge') || lowerMessage.includes('join')) {
+                return "We have several community challenges you can join! The 30-Day Plastic Free Challenge is very popular, or try Meatless Mondays to reduce your food carbon footprint. The average meat-based diet has about twice the carbon footprint of a vegetarian diet. Check the Community Challenges section to see all options and track your progress!";
+            }
+            
+            // Transportation
+            if (lowerMessage.includes('car') || lowerMessage.includes('transport') || lowerMessage.includes('commute')) {
+                return "Sustainable transportation options include public transit, cycling, walking, carpooling, or electric vehicles. Transportation accounts for about 29% of greenhouse gas emissions in the US. Even small changes like combining errands can reduce your carbon footprint significantly. If just 1% of car commuters switched to biking, it would reduce CO2 emissions by about 2 million tons per year!";
+            }
+            
+            // Food
+            if (lowerMessage.includes('food') || lowerMessage.includes('diet') || lowerMessage.includes('waste')) {
+                return "Reducing food waste and choosing plant-based options can significantly lower your environmental impact. Food production accounts for 26% of global greenhouse gas emissions. Try meal planning, proper food storage, and composting scraps. If food waste were a country, it would be the third-largest emitter of greenhouse gases after China and the US!";
+            }
+            
+            // Water
+            if (lowerMessage.includes('water') || lowerMessage.includes('conserve')) {
+                return "Water conservation saves both water and energy. Fix leaks promptly (a dripping faucet can waste 3,000 gallons per year), install low-flow fixtures, take shorter showers, and water plants in the early morning to reduce evaporation. The average American uses about 80-100 gallons of water per day - with conservation, this can be reduced by 30-50%!";
+            }
+            
+            // General sustainability
+            if (lowerMessage.includes('sustainable') || lowerMessage.includes('eco') || lowerMessage.includes('green')) {
+                return "Sustainable living involves making choices that reduce your environmental impact. This includes energy conservation, waste reduction, sustainable transportation, and mindful consumption. Did you know that if everyone lived like the average American, we would need 5 Earths to sustain our consumption? Every small change makes a difference!";
+            }
+            
+            // Default response
+            return "I'm here to help with sustainability questions! You can ask me about carbon footprints, energy saving, recycling, challenges, or any other eco-friendly topics. I can provide specific advice tailored to your situation. Try using the quick action buttons for common questions or ask me something specific about your sustainability journey!";
+        }
+
+        function handleQuickAction(action) {
+            let message = '';
+            
+            switch(action) {
+                case 'carbon-footprint':
+                    message = "How can I calculate and reduce my carbon footprint?";
+                    break;
+                case 'energy-saving':
+                    message = "What are the most effective energy saving tips for my home?";
+                    break;
+                case 'recycling':
+                    message = "Can you give me a detailed guide on proper recycling?";
+                    break;
+                case 'challenges':
+                    message = "What sustainability challenges can I participate in?";
+                    break;
+            }
+            
+            if (message) {
+                chatbotInput.value = message;
+                sendMessage();
+            }
+        }
+
+        // Initialize user data
+        function initializeUserData(email) {
+            let userStats = JSON.parse(localStorage.getItem('ecotrackStats') || '{}');
+            
+            if (!userStats[email]) {
+                userStats[email] = {
+                    carbonSaved: 1245,
+                    waterSaved: 5620,
+                    energySaved: 890,
+                    wasteSaved: 156,
+                    carbonHistory: [
+                        { date: '2023-01-01', value: 200 },
+                        { date: '2023-02-01', value: 180 },
+                        { date: '2023-03-01', value: 220 },
+                        { date: '2023-04-01', value: 190 },
+                        { date: '2023-05-01', value: 210 },
+                        { date: '2023-06-01', value: 240 }
+                    ]
+                };
+                
+                localStorage.setItem('ecotrackStats', JSON.stringify(userStats));
+            }
+            
+            updateDashboardStats(email);
+        }
+
+        // Update dashboard statistics
+        function updateDashboardStats(email) {
+            const userStats = JSON.parse(localStorage.getItem('ecotrackStats') || '{}');
+            const stats = userStats[email];
+            
+            if (stats) {
+                document.getElementById('carbon-value').textContent = stats.carbonSaved.toLocaleString() + ' kg';
+                document.getElementById('water-value').textContent = stats.waterSaved.toLocaleString() + ' L';
+                document.getElementById('energy-value').textContent = stats.energySaved.toLocaleString() + ' kWh';
+                document.getElementById('waste-value').textContent = stats.wasteSaved.toLocaleString() + ' kg';
+            }
+        }
+
+        // Initialize the application on page load
+        window.addEventListener('load', function() {
+            initializeApp();
+        });
+    </script>
+</body>
+</html>
